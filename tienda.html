@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda - Mi Tienda Online</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 15px 0;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: white;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-logo:hover {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+        }
+
+        h1 {
+            color: white;
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.2em;
+        }
+
+        .products-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            border-color: #667eea;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            color: #999;
+        }
+
+        .product-name {
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .product-price {
+            font-size: 1.6em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .add-to-cart {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .add-to-cart:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .cart-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 15px;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 20px;
+        }
+
+        .quantity-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .quantity {
+            font-weight: bold;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .remove-item {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+
+        .cart-total {
+            text-align: right;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+
+        .form-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .empty-cart {
+            text-align: center;
+            color: #999;
+            font-style: italic;
+            padding: 40px;
+        }
+
+        .section-title {
+            font-size: 2em;
+            margin-bottom: 30px;
+            color: #333;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        .back-home {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .back-home:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .nav-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                gap: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .quantity-controls {
+                margin: 0;
+            }
+            
+            .back-home {
+                bottom: 20px;
+                right: 20px;
+                padding: 12px 15px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="nav-content">
+                <a href="index.html" class="nav-logo">
+                    🛍️ Mi Tienda Online
+                </a>
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">🏠 Inicio</a>
+                    <a href="#products" class="nav-link">📦 Productos</a>
+                    <a href="#cart" class="nav-link">🛒 Carrito</a>
+                    <a href="https://wa.me/50251541531" target="_blank" class="nav-link">💬 WhatsApp</a>
+                </div>
+            </div>
+        </nav>
+
+        <header>
+            <h1>🛒 Nuestra Tienda</h1>
+            <p class="subtitle">Explora nuestros productos y realiza tu pedido fácilmente</p>
+        </header>
+
+        <div class="products-section" id="products">
+            <h2 class="section-title">Nuestros Productos</h2>
+            <div class="products-grid" id="products-grid">
+                <!-- Los productos se cargarán aquí -->
+            </div>
+        </div>
+
+        <div class="cart-section" id="cart">
+            <h2 class="section-title">🛒 Carrito de Compras</h2>
+            <div id="cart-items">
+                <div class="empty-cart">Tu carrito está vacío</div>
+            </div>
+            <div id="cart-total" class="cart-total" style="display: none;">
+                Total: Q0.00
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h2 class="section-title">📋 Información de Pedido</h2>
+            <form id="order-form">
+                <div class="form-group">
+                    <label for="nombre">Nombre *</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="apellido">Apellido *</label>
+                    <input type="text" id="apellido" name="apellido" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="direccion">Dirección *</label>
+                    <textarea id="direccion" name="direccion" rows="3" required placeholder="Ingresa tu dirección completa"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="telefono">Número de Teléfono *</label>
+                    <input type="tel" id="telefono" name="telefono" required placeholder="Ej: 502-12345678">
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submit-btn">
+                    📱 Enviar Pedido por WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <a href="index.html" class="back-home">
+        🏠 Inicio
+    </a>
+
+    <script>
+        // Base de datos de productos
+        const products = [
+            {
+                id: 1,
+                name: "Producto Premium",
+                price: 150,
+                description: "Un excelente producto de alta calidad con características premium.",
+                emoji: "⭐"
+            },
+            {
+                id: 2,
+                name: "Producto Económico",
+                price: 75,
+                description: "Gran calidad a precio accesible. Perfecto para el uso diario.",
+                emoji: "💎"
+            },
+            {
+                id: 3,
+                name: "Producto Especial",
+                price: 200,
+                description: "Edición limitada con características únicas y exclusivas.",
+                emoji: "🏆"
+            },
+            {
+                id: 4,
+                name: "Producto Popular",
+                price: 100,
+                description: "El favorito de nuestros clientes. Excelente relación calidad-precio.",
+                emoji: "🔥"
+            },
+            {
+                id: 5,
+                name: "Producto Nuevo",
+                price: 125,
+                description: "Recién llegado a nuestra tienda. Innovador y moderno.",
+                emoji: "✨"
+            },
+            {
+                id: 6,
+                name: "Producto Clásico",
+                price: 90,
+                description: "Un clásico que nunca pasa de moda. Confiable y duradero.",
+                emoji: "📱"
+            }
+        ];
+
+        // Cargar carrito desde sessionStorage (viene del index) o inicializar vacío
+        let cart = JSON.parse(sessionStorage.getItem('cart')) || [];
+
+        // Función para renderizar productos
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = products.map(product => `
+                <div class="product-card">
+                    <div class="product-image">${product.emoji}</div>
+                    <div class="product-name">${product.name}</div>
+                    <div class="product-price">Q${product.price.toFixed(2)}</div>
+                    <div class="product-description">${product.description}</div>
+                    <button class="add-to-cart" onclick="addToCart(${product.id})">
+                        Agregar al Carrito
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Función para agregar al carrito
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({...product, quantity: 1});
+            }
+            
+            renderCart();
+            
+            // Animación de feedback
+            const button = event.target;
+            button.style.transform = 'scale(0.95)';
+            button.textContent = '¡Agregado!';
+            setTimeout(() => {
+                button.style.transform = 'scale(1)';
+                button.textContent = 'Agregar al Carrito';
+            }, 500);
+        }
+
+        // Función para renderizar carrito
+        function renderCart() {
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div class="empty-cart">Tu carrito está vacío</div>';
+                cartTotal.style.display = 'none';
+                return;
+            }
+            
+            cartItems.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${item.emoji} ${item.name}</div>
+                        <div class="cart-item-price">Q${item.price.toFixed(2)} c/u</div>
+                    </div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                        <span class="quantity">${item.quantity}</span>
+                        <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                    </div>
+                    <button class="remove-item" onclick="removeFromCart(${item.id})">Eliminar</button>
+                </div>
+            `).join('');
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.innerHTML = `Total: Q${total.toFixed(2)}`;
+            cartTotal.style.display = 'block';
+        }
+
+        // Función para actualizar cantidad
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    renderCart();
+                }
+            }
+        }
+
+        // Función para eliminar del carrito
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            renderCart();
+        }
+
+        // Función para enviar pedido
+        function submitOrder(event) {
+            event.preventDefault();
+            
+            if (cart.length === 0) {
+                alert('Tu carrito está vacío. Agrega productos antes de realizar el pedido.');
+                return;
+            }
+            
+            const formData = new FormData(event.target);
+            const nombre = formData.get('nombre');
+            const apellido = formData.get('apellido');
+            const direccion = formData.get('direccion');
+            const telefono = formData.get('telefono');
+            
+            // Crear mensaje de WhatsApp
+            let message = `🛍️ *NUEVO PEDIDO*\n\n`;
+            message += `👤 *Cliente:* ${nombre} ${apellido}\n`;
+            message += `📞 *Teléfono:* ${telefono}\n`;
+            message += `📍 *Dirección:* ${direccion}\n\n`;
+            message += `🛒 *Productos solicitados:*\n`;
+            
+            cart.forEach(item => {
+                const subtotal = item.price * item.quantity;
+                message += `• ${item.emoji} ${item.name}\n`;
+                message += `  Cantidad: ${item.quantity} x Q${item.price.toFixed(2)} = Q${subtotal.toFixed(2)}\n\n`;
+            });
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            message += `💰 *TOTAL: Q${total.toFixed(2)}*\n\n`;
+            message += `📅 Fecha: ${new Date().toLocaleString('es-GT')}`;
+            
+            // Enviar por WhatsApp
+            const phoneNumber = '50251541531';
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            
+            window.open(whatsappURL, '_blank');
+            
+            // Limpiar formulario y carrito
+            event.target.reset();
+            cart = [];
+            sessionStorage.removeItem('cart');
+            renderCart();
+            
+            alert('¡Pedido enviado! Serás redirigido a WhatsApp para completar tu pedido.');
+        }
+
+        // Event listeners
+        document.getElementById('order-form').addEventListener('submit', submitOrder);
+
+        // Scroll suave para los enlaces de navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Inicializar la página
+        renderProducts();
+        renderCart();
+
+        // Limpiar sessionStorage después de cargar
+        if (sessionStorage.getItem('cart')) {
+            sessionStorage.removeItem('cart');
+        }
+    </script>
+</body>
+</html>
